@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Album Replay | Your Music, Your Story</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #101014;
+      color: #f5f3f0;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 7%;
+      border-bottom: 1px solid #29292f;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #b6a0ff;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #aaa8b2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #b6a0ff;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .hero {
+      padding: 75px 0 45px;
+    }
+
+    .eyebrow {
+      color: #b6a0ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      max-width: 700px;
+    }
+
+    h1 span {
+      color: #b6a0ff;
+    }
+
+    .hero-description {
+      color: #9997a2;
+      margin-top: 20px;
+      line-height: 1.7;
+      max-width: 500px;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 25px 0 65px;
+    }
+
+    .stat-card {
+      background: #1b1a21;
+      border: 1px solid #302e38;
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    .stat-card p {
+      color: #9997a2;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: #9997a2;
+      font-size: 13px;
+      margin-top: 7px;
+    }
+
+    .top-albums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 75px;
+    }
+
+    .top-card {
+      background: linear-gradient(145deg, #24212d, #19181e);
+      border: 1px solid #36313f;
+      border-radius: 15px;
+      padding: 20px;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rank {
+      color: #b6a0ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .top-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-bottom: 17px;
+      background: #302e38;
+    }
+
+    .top-card h3 {
+      font-size: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .top-card .artist {
+      color: #aaa8b2;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .plays {
+      color: #b6a0ff;
+      font-size: 13px;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    .collection {
+      padding-bottom: 90px;
+    }
+
+    .collection-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      background: #1b1a21;
+      border: 1px solid #383640;
+      border-radius: 9px;
+      color: white;
+      padding: 12px 15px;
+      width: 260px;
+      max-width: 100%;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #b6a0ff;
+    }
+
+    .search-box::placeholder {
+      color: #777580;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 25px 20px;
+    }
+
+    .album-card {
+      min-width: 0;
+      background: #1b1a21;
+      border: 1px solid #2c2a33;
+      border-radius: 12px;
+      padding: 13px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .album-card:hover {
+      transform: translateY(-5px);
+      border-color: #b6a0ff;
+    }
+
+    .album-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #302e38;
+      margin-bottom: 14px;
+    }
+
+    .album-card h3 {
+      font-size: 15px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .album-card .artist {
+      color: #9997a2;
+      font-size: 12px;
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .album-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      font-size: 12px;
+    }
+
+    .album-info span:first-child {
+      color: #b6a0ff;
+      font-weight: 700;
+    }
+
+    .album-info span:last-child {
+      color: #85828f;
+    }
+
+    .status {
+      color: #9997a2;
+      text-align: center;
+      padding: 45px 15px;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      border-top: 1px solid #29292f;
+      padding: 25px 7%;
+      text-align: center;
+      color: #777580;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .album-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .top-albums {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px 6%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .container {
+        width: 88%;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 50px;
+      }
+
+      .stat-card {
+        padding: 18px;
+      }
+
+      .stat-card h2 {
+        font-size: 27px;
+      }
+
+      .top-albums {
+        grid-template-columns: 1fr;
+      }
+
+      .top-card {
+        display: grid;
+        grid-template-columns: 105px 1fr;
+        column-gap: 17px;
+        align-items: center;
+      }
+
+      .top-card .rank {
+        grid-column: 1 / -1;
+      }
+
+      .top-card img {
+        margin: 0;
+      }
+
+      .section-heading h2 {
+        font-size: 23px;
+      }
+
+      .collection-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .album-card {
+        padding: 9px;
+      }
+
+      .album-card h3 {
+        font-size: 13px;
+      }
+
+      .album-info {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">album<span>.</span>replay</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#top">Top Albums</a>
+      <a href="#collection">Collection</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero" id="home">
+      <p class="eyebrow">YOUR MUSIC. YOUR STORY.</p>
+      <h1>Your year in <span>albums.</span></h1>
+      <p class="hero-description">
+        Every album has a story. Discover the music you've
+        had on repeat, revisit your favourites, and see which
+        albums defined your listening experience.
+      </p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Album Plays</p>
+        <h2 id="totalPlays">—</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Albums Discovered</p>
+        <h2 id="albumCount">—</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Favourite Artist</p>
+        <h2 id="favouriteArtist">—</h2>
+      </div>
+    </section>
+
+    <section id="top">
+      <div class="section-heading">
+        <div>
+          <h2>Your Top 3</h2>
+          <p>The albums you've played the most.</p>
+        </div>
+      </div>
+
+      <div class="top-albums" id="topAlbums">
+        <p class="status">Loading your albums...</p>
+      </div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="section-heading">
+        <div>
+          <h2>Your Collection</h2>
+          <p>All your most-played albums in one place.</p>
+        </div>
+      </div>
+
+      <div class="collection-toolbar">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search albums or artists..."
+        >
+      </div>
+
+      <div class="album-grid" id="albumGrid">
+        <p class="status">Loading your collection...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ALBUM REPLAY © 2026 — MADE FOR MUSIC LOVERS.</p>
+  </footer>
+
+
+  <!-- FIREBASE CONNECTION -->
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+
+    // 1. CONNECT YOUR FIREBASE PROJECT
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyD_l144Ea5Pr1xgxKo86U3vd1leszLDX-Y",
+  authDomain: "album-replay.firebaseapp.com",
+  databaseURL: "https://album-replay-default-rtdb.firebaseio.com",
+  projectId: "album-replay",
+  storageBucket: "album-replay.firebasestorage.app",
+  messagingSenderId: "534708268661",
+  appId: "1:534708268661:web:59cb3aaa70c7779218123c",
+  measurementId: "G-75R9V4J3X4"
+};
+
+    firebase.initializeApp(firebaseConfig);
+
+    const database = firebase.database();
+
+    // 2. GET ALBUM DATA FROM FIREBASE
+
+    const albumGrid = document.getElementById("albumGrid");
+    const topAlbums = document.getElementById("topAlbums");
+    const searchInput = document.getElementById("searchInput");
+
+    let albums = [];
+
+    // Listen for changes in the Firebase database.
+    // The page updates automatically when data changes.
+
+    database.ref("albums").on("value", function(snapshot) {
+
+      const data = snapshot.val();
+
+      if (!data) {
+        albums = [];
+      } else {
+        albums = Object.entries(data).map(([id, album]) => ({
+          id,
+          ...album
+        }));
+      }
+
+      // Sort albums from most plays to least plays.
+      albums.sort((a, b) => (Number(b.plays) || 0) - (Number(a.plays) || 0));
+
+      updateStatistics();
+      displayTopAlbums();
+      displayAlbums(searchInput.value);
+
+    }, function(error) {
+
+      albumGrid.innerHTML =
+        '<p class="status">Unable to load albums. Please check your Firebase connection and database rules.</p>';
+
+      topAlbums.innerHTML = "";
+      console.error("Firebase error:", error);
+
+    });
+
+
+    // 3. UPDATE THE STATISTICS
+
+    function updateStatistics() {
+
+      const total = albums.reduce((sum, album) => {
+        return sum + (Number(album.plays) || 0);
+      }, 0);
+
+      document.getElementById("totalPlays").textContent =
+        total.toLocaleString();
+
+      document.getElementById("albumCount").textContent =
+        albums.length;
+
+      // Find the artist with the most total album plays.
+
+      const artistPlays = {};
+
+      albums.forEach(album => {
+        const artist = album.artist || "Unknown Artist";
+        artistPlays[artist] =
+          (artistPlays[artist] || 0) + (Number(album.plays) || 0);
+      });
+
+      const favourite = Object.entries(artistPlays)
+        .sort((a, b) => b[1] - a[1])[0];
+
+      document.getElementById("favouriteArtist").textContent =
+        favourite ? favourite[0] : "—";
+    }
+
+
+    // 4. DISPLAY THE TOP 3 ALBUMS
+
+    function displayTopAlbums() {
+
+      topAlbums.innerHTML = "";
+
+      if (albums.length === 0) {
+        topAlbums.innerHTML =
+          '<p class="status">No albums yet. Add albums to your Firebase database to get started!</p>';
+        return;
+      }
+
+      albums.slice(0, 3).forEach((album, index) => {
+
+        const card = document.createElement("article");
+        card.className = "top-card";
+
+        const image = document.createElement("img");
+        image.src = album.cover || "";
+        image.alt = (album.title || "Album") + " cover";
+        image.onerror = function() {
+          this.src = "https://placehold.co/500x500/25232e/b6a0ff?text=Album";
+        };
+
+        const details = document.createElement("div");
+
+        const rank = document.createElement("p");
+        rank.className = "rank";
+        rank.textContent = "NO. " + (index + 1);
+
+        const title = document.createElement("h3");
+        title.textContent = album.title || "Untitled Album";
+
+        const artist = document.createElement("p");
+        artist.className = "artist";
+        artist.textContent = album.artist || "Unknown Artist";
+
+        const plays = document.createElement("p");
+        plays.className = "plays";
+        plays.textContent =
+          (Number(album.plays) || 0).toLocaleString() + " PLAYS";
+
+        details.append(title, artist, plays);
+        card.append(rank, image, details);
+        topAlbums.appendChild(card);
+
+      });
+    }
+
+
+    // 5. DISPLAY ALL ALBUMS
+
+    function displayAlbums(search = "") {
+
+      albumGrid.innerHTML = "";
+
+      const filteredAlbums = albums.filter(album => {
+
+        const title = (album.title || "").toLowerCase();
+        const artist = (album.artist || "").toLowerCase();
+        const query = search.toLowerCase();
+
+        return title.includes(query) || artist.includes(query);
+
+      });
+
+      if (filteredAlbums.length === 0) {
+
+        albumGrid.innerHTML =
+          '<p class="status">No albums found. Try another search!</p>';
+
+        return;
+      }
+
+      filteredAlbums.forEach((album, index) => {
+
+        const card = document.createElement("article");
+        card.className = "album-card";
+
+        const image = document.createElement("img");
+        image.src = album.cover || "";
+        image.alt = (album.title || "Album") + " cover";
+
+        image.onerror = function() {
+          this.src = "https://placehold.co/500x500/25232e/b6a0ff?text=Album";
+        };
+
+        const title = document.createElement("h3");
+        title.textContent = album.title || "Untitled Album";
+
+        const artist = document.createElement("p");
+        artist.className = "artist";
+        artist.textContent = album.artist || "Unknown Artist";
+
+        const info = document.createElement("div");
+        info.className = "album-info";
+
+        const plays = document.createElement("span");
+        plays.textContent =
+          (Number(album.plays) || 0).toLocaleString() + " plays";
+
+        const year = document.createElement("span");
+        year.textContent = album.year || "—";
+
+        info.append(plays, year);
+        card.append(image, title, artist, info);
+
+        albumGrid.appendChild(card);
+
+      });
+    }
+
+
+    // 6. SEARCH ALBUMS
+
+    searchInput.addEventListener("input", function() {
+      displayAlbums(this.value);
+    });
+
+  </script>
+
+</body>
+</html>

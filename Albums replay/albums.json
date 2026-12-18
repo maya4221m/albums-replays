@@ -1,0 +1,41 @@
+
+{
+  "albums": {
+    "album1": {
+      "title": "Melodrama",
+      "artist": "Lorde",
+      "plays": 245,
+      "year": 2017,
+     "cover": "images/melo.png"
+    },
+    "album2": {
+      "title": "Pure Heroine",
+      "artist": "Lorde",
+      "plays": 198,
+      "year": 2013,
+      "cover": "images/images.jpeg"
+    },
+    "album3": {
+      "title": "The Rise and Fall of a Midwest Princess",
+      "artist": "Chappell Roan",
+      "plays": 176,
+      "year": 2023,
+      "cover": "images/chapple.jpg.webp"
+    },
+    "album4": {
+      "title": "Short n' Sweet",
+      "artist": "Sabrina Carpenter",
+      "plays": 142,
+      "year": 2024,
+      "cover": "images/shortnsweer.jpeg"
+    },
+    "album5": {
+      "title": "Hit Me Hard and Soft",
+      "artist": "Billie Eilish",
+      "plays": 120,
+      "year": 2024,
+      "cover": "images/hmhas.png"
+    }
+  }
+}
+
